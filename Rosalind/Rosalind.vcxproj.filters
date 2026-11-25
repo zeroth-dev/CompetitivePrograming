@@ -1,48 +1,387 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Source Files">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    <Filter Include="Common">
+      <UniqueIdentifier>{2ca4058d-0870-5f11-8612-1c403bbccfb6}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Header Files">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    <Filter Include="Shared">
+      <UniqueIdentifier>{7c878513-96fa-5d99-a031-c8d888c82664}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Resource Files">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    <Filter Include="Tasks">
+      <UniqueIdentifier>{5ac28ac9-4989-5ca8-819c-02bdc345f79e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Tasks\AlgorithmicHeights">
+      <UniqueIdentifier>{f06ca560-61cb-525e-a499-e07eba6e3f7e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Tasks\BioStronghold">
+      <UniqueIdentifier>{fe434046-5bc2-51e6-8d4f-65a7eec557a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Data">
+      <UniqueIdentifier>{354b0960-f876-54c3-a46a-82631fc62abc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Data\AlgorithmicHeights">
+      <UniqueIdentifier>{666437f6-3d63-5af7-afbf-29034de16a24}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Data\BioStronghold">
+      <UniqueIdentifier>{feabc1ce-2b6c-5c55-9d48-9e3f258b3ff5}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Source.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="..\Shared\TaskRegistry.cpp">
+      <Filter>Shared</Filter>
     </ClCompile>
-    <ClCompile Include="BigInteger.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="..\Shared\TaskRunner.cpp">
+      <Filter>Shared</Filter>
     </ClCompile>
+    <ClCompile Include="Common\BigInteger.cpp">
+      <Filter>Common</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\2sum.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\3sum.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\bf.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\bfs.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\bins.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\bip.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\cc.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\cte.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\dag.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\ddeg.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\deg.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\dij.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\fibo.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\hea.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\hs.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\ins.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\inv.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\maj.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\mer.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\ms.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\nwc.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\par.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\par3.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\sdag.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\ts.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\cons.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\dna.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\fib.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\gc.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\grph.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\hamm.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\iev.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\iprb.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\lia.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\long.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\mrna.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\orf.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\perm.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\pmch.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\pper.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\prot.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\prtm.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\revc.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\revp.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\rna.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\seto.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\splc.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\sset.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\subs.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\BioStronghold\tree.cpp">
+      <Filter>Tasks\BioStronghold</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="BigInteger.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="..\Shared\Output.h">
+      <Filter>Shared</Filter>
     </ClInclude>
-    <ClInclude Include="BioStronghold.hpp">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="..\Shared\TaskRegistry.h">
+      <Filter>Shared</Filter>
     </ClInclude>
-    <ClInclude Include="Networking.hpp">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="..\Shared\TaskRunner.h">
+      <Filter>Shared</Filter>
     </ClInclude>
-    <ClInclude Include="AlgoritmicHeights.hpp">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Common\Algorithms.hpp">
+      <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="BasicGraph.hpp">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Common\BasicGraph.hpp">
+      <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="BasicNode.hpp">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Common\BasicNode.hpp">
+      <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="HelperFunctions.hpp">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Common\BigInteger.h">
+      <Filter>Common</Filter>
     </ClInclude>
+    <ClInclude Include="Common\Bio.hpp">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Common\Io.hpp">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Common\Networking.hpp">
+      <Filter>Common</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\AlgorithmicHeights\rosalind_2sum.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_3sum.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_bf.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_bfs.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_bfs_r.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_bins.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_bip.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_cc.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_cte.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_dag.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_ddeg.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_deg.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_dij.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_fibo.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_hea.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_hs.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_ins.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_inv.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_maj.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_mer.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_ms.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_nwc.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_par.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_par3.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_sdag.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\AlgorithmicHeights\rosalind_ts.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_cons.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_dna.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_fib.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_fib2.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_gc.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_grph.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_hamm.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_hs.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_iev.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_iprb.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_lia.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_long.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_mprt.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_mrna.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_orf.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_perm.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_pmch.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_pper.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_prot.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_prtm.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_revc.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_revp.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_rna.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_seto.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_splc.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_sset.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_subs.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
+    <None Include="Data\BioStronghold\rosalind_tree.txt">
+      <Filter>Data\BioStronghold</Filter>
+    </None>
   </ItemGroup>
 </Project>

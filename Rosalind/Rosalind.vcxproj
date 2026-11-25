@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -26,31 +26,25 @@
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <!-- Platform toolset. Must be imported before Microsoft.Cpp.props. -->
+  <Import Project="$(SolutionDir)Shared\Toolset.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
-    <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
-    <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
-    <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
-    <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -59,15 +53,23 @@
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <!-- C++ standard, warning level, include paths, debugger working directory. -->
+    <Import Project="$(SolutionDir)Shared\Common.props" />
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <!-- C++ standard, warning level, include paths, debugger working directory. -->
+    <Import Project="$(SolutionDir)Shared\Common.props" />
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <!-- C++ standard, warning level, include paths, debugger working directory. -->
+    <Import Project="$(SolutionDir)Shared\Common.props" />
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <!-- C++ standard, warning level, include paths, debugger working directory. -->
+    <Import Project="$(SolutionDir)Shared\Common.props" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
@@ -82,76 +84,171 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
   </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <!-- Lets task files say #include "Common/Algorithms.hpp". -->
+      <AdditionalIncludeDirectories>$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
-      <WarningLevel>Level3</WarningLevel>
-      <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <ConformanceMode>true</ConformanceMode>
-      <LanguageStandard>stdcpp14</LanguageStandard>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
-      <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
-      <WarningLevel>Level3</WarningLevel>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
-      <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <ConformanceMode>true</ConformanceMode>
-      <LanguageStandard>stdcpp14</LanguageStandard>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
-      <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <WarningLevel>Level3</WarningLevel>
-      <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <ConformanceMode>true</ConformanceMode>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
-      <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <WarningLevel>Level3</WarningLevel>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
-      <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <ConformanceMode>true</ConformanceMode>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
-      <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="BigInteger.cpp" />
-    <ClCompile Include="Source.cpp" />
+    <ClCompile Include="..\Shared\TaskRegistry.cpp" />
+    <ClCompile Include="..\Shared\TaskRunner.cpp" />
+    <ClCompile Include="Common\BigInteger.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\2sum.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\3sum.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\bf.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\bfs.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\bins.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\bip.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\cc.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\cte.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\dag.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\ddeg.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\deg.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\dij.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\fibo.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\hea.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\hs.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\ins.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\inv.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\maj.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\mer.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\ms.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\nwc.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\par.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\par3.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\sdag.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\ts.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\cons.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\dna.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\fib.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\gc.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\grph.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\hamm.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\iev.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\iprb.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\lia.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\long.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\mrna.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\orf.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\perm.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\pmch.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\pper.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\prot.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\prtm.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\revc.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\revp.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\rna.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\seto.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\splc.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\sset.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\subs.cpp" />
+    <ClCompile Include="Tasks\BioStronghold\tree.cpp" />
+    <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="AlgoritmicHeights.hpp" />
-    <ClInclude Include="BasicGraph.hpp" />
-    <ClInclude Include="BasicNode.hpp" />
-    <ClInclude Include="BigInteger.h" />
-    <ClInclude Include="BioStronghold.hpp" />
-    <ClInclude Include="HelperFunctions.hpp" />
-    <ClInclude Include="Networking.hpp" />
+    <ClInclude Include="..\Shared\Output.h" />
+    <ClInclude Include="..\Shared\TaskRegistry.h" />
+    <ClInclude Include="..\Shared\TaskRunner.h" />
+    <ClInclude Include="Common\Algorithms.hpp" />
+    <ClInclude Include="Common\BasicGraph.hpp" />
+    <ClInclude Include="Common\BasicNode.hpp" />
+    <ClInclude Include="Common\BigInteger.h" />
+    <ClInclude Include="Common\Bio.hpp" />
+    <ClInclude Include="Common\Io.hpp" />
+    <ClInclude Include="Common\Networking.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Data\AlgorithmicHeights\rosalind_2sum.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_3sum.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_bf.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_bfs.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_bfs_r.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_bins.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_bip.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_cc.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_cte.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_dag.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_ddeg.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_deg.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_dij.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_fibo.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_hea.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_hs.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_ins.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_inv.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_maj.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_mer.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_ms.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_nwc.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_par.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_par3.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_sdag.txt" />
+    <None Include="Data\AlgorithmicHeights\rosalind_ts.txt" />
+    <None Include="Data\BioStronghold\rosalind_cons.txt" />
+    <None Include="Data\BioStronghold\rosalind_dna.txt" />
+    <None Include="Data\BioStronghold\rosalind_fib.txt" />
+    <None Include="Data\BioStronghold\rosalind_fib2.txt" />
+    <None Include="Data\BioStronghold\rosalind_gc.txt" />
+    <None Include="Data\BioStronghold\rosalind_grph.txt" />
+    <None Include="Data\BioStronghold\rosalind_hamm.txt" />
+    <None Include="Data\BioStronghold\rosalind_hs.txt" />
+    <None Include="Data\BioStronghold\rosalind_iev.txt" />
+    <None Include="Data\BioStronghold\rosalind_iprb.txt" />
+    <None Include="Data\BioStronghold\rosalind_lia.txt" />
+    <None Include="Data\BioStronghold\rosalind_long.txt" />
+    <None Include="Data\BioStronghold\rosalind_mprt.txt" />
+    <None Include="Data\BioStronghold\rosalind_mrna.txt" />
+    <None Include="Data\BioStronghold\rosalind_orf.txt" />
+    <None Include="Data\BioStronghold\rosalind_perm.txt" />
+    <None Include="Data\BioStronghold\rosalind_pmch.txt" />
+    <None Include="Data\BioStronghold\rosalind_pper.txt" />
+    <None Include="Data\BioStronghold\rosalind_prot.txt" />
+    <None Include="Data\BioStronghold\rosalind_prtm.txt" />
+    <None Include="Data\BioStronghold\rosalind_revc.txt" />
+    <None Include="Data\BioStronghold\rosalind_revp.txt" />
+    <None Include="Data\BioStronghold\rosalind_rna.txt" />
+    <None Include="Data\BioStronghold\rosalind_seto.txt" />
+    <None Include="Data\BioStronghold\rosalind_splc.txt" />
+    <None Include="Data\BioStronghold\rosalind_sset.txt" />
+    <None Include="Data\BioStronghold\rosalind_subs.txt" />
+    <None Include="Data\BioStronghold\rosalind_tree.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

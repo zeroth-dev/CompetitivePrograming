@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Toolset selection, shared by every project in this solution.
+
+  This has to be imported straight after Microsoft.Cpp.Default.props and
+  before Microsoft.Cpp.props, because Microsoft.Cpp.props uses
+  PlatformToolset to work out where the compiler lives. Everything that is
+  not needed that early lives in Common.props instead.
+
+  When Visual Studio offers to retarget the solution, change the value here
+  once rather than in each .vcxproj.
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Configuration">
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+</Project>
