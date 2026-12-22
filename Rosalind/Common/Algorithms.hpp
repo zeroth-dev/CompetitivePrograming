@@ -621,8 +621,9 @@ inline std::vector<int> sdag(std::multimap<int, std::pair<int, int>> adjList, in
 	return distances;
 }
 
-inline int inv(std::vector<int> inputArray)
+inline uint64_t inv(std::vector<int> inputArray)
 {
+	/*
 	// BAD SOLUTION
 	int inverseNumber = 0;
 	for (int i = 0; i < inputArray.size(); ++i)
@@ -637,5 +638,52 @@ inline int inv(std::vector<int> inputArray)
 		}
 	}
 	return inverseNumber;
+	*/
+	uint64_t totalSum = 0;
+
+	// Merge sort solution
+	auto merge = [&totalSum](std::vector<int> left, std::vector<int> right) -> std::vector<int>
+		{
+			std::vector<int>merged;
+			uint64_t rightInserted = 0;
+			if (left.size() == 0) return right;
+			if (right.size() == 0) return left;
+			for(int i = 0, j=0; i < left.size() || j < right.size();)
+			{
+				if (!(i == left.size()) && 
+					(j == right.size() || left[i] <= right[j]))
+				{
+					merged.push_back(left[i]);
+					i++;
+					totalSum += rightInserted;
+				}
+				else
+				{
+					merged.push_back(right[j]);
+					j++;
+					rightInserted++;
+				}
+			}
+			return merged;
+		};
+
+	auto mergeSort = [&](auto&& self, std::vector<int> arr) -> std::vector<int>
+		{
+			if (arr.size() <= 1) return arr;
+
+			std::vector<int> left(arr.begin(), arr.begin() + arr.size() / 2);
+			std::vector<int> right(arr.begin() + arr.size() / 2, arr.end());
+
+			left = self(self, left);
+			right = self(self, right);
+
+			return merge(left, right);
+		};
+
+	auto sorted = mergeSort(mergeSort, inputArray);
+	return totalSum;
+
+
+
 }
 #endif // ROSALIND_ALGORITHMS_HPP
