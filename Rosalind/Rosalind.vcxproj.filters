@@ -190,6 +190,9 @@
     <ClCompile Include="Tasks\AlgorithmicHeights\scc.cpp">
       <Filter>Tasks\AlgorithmicHeights</Filter>
     </ClCompile>
+    <ClCompile Include="Tasks\AlgorithmicHeights\sc.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Shared\Output.h">
@@ -389,6 +392,9 @@
   </ItemGroup>
   <ItemGroup>
     <Text Include="Data\AlgorithmicHeights\rosalind_scc.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </Text>
+    <Text Include="Data\AlgorithmicHeights\rosalind_sc.txt">
       <Filter>Data\AlgorithmicHeights</Filter>
     </Text>
   </ItemGroup>

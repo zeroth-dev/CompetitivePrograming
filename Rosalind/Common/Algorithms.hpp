@@ -14,6 +14,7 @@
 #include <set>
 #include <stack>
 #include <vector>
+#include <numeric>
 
 // Here I am writing the function names according to the problem code
 
@@ -734,4 +735,78 @@ inline uint64_t scc(std::multimap<int, int> adjList, int nodeNumber)
 	}
 	return compNum-1;
 }
+
+
+inline int sc(std::multimap<int, int> adjList, int nodeNumber)
+{
+	std::vector<int> visited(nodeNumber, 0);
+	std::vector<int> topologicallySorted;
+	std::vector<int> visitTime(nodeNumber);
+	std::vector<int> endTime(nodeNumber);
+	int time = 0;
+	for (int i = 0; i < nodeNumber; ++i) {
+		if (!visited[i]) {
+			dfsVisit(adjList, visited, time, visitTime, endTime, i, topologicallySorted);
+		}
+	}
+	std::reverse(topologicallySorted.begin(), topologicallySorted.end());
+
+	std::multimap<int, int> invAdjList;
+
+	for (auto it = adjList.begin(); it != adjList.end(); ++it)
+	{
+		invAdjList.insert({ it->second, it->first });
+	}
+
+	std::vector<int> assignedComponent(nodeNumber, 0);
+	int compNum = 1;
+	std::multimap<int, int> compAdjList;
+	auto assign = [&](auto&& self, int node, int component, bool topCall) -> void
+		{
+			auto range = invAdjList.equal_range(node);
+			if (!assignedComponent[node - 1])
+			{
+				assignedComponent[node - 1] = component;
+				if (topCall)
+				{
+					compNum++;
+				}
+				for (auto it = range.first; it != range.second; ++it) {
+					self(self, it->second, component, false);
+				}
+			}
+			else if (assignedComponent[node - 1] != component)
+			{
+				compAdjList.insert({assignedComponent[node - 1], component});
+			}
+		};
+
+	for (int i = 0; i < topologicallySorted.size(); ++i) {
+		if (!assignedComponent[topologicallySorted[i] - 1]) {
+			assign(assign, topologicallySorted[i], compNum, true);
+		}
+	}
+
+	compNum--;
+	auto sortedComps = ts(compAdjList, compNum);
+
+	visited.clear();
+	visited.resize(sortedComps.size() + 1);
+	int numVisited = 0;
+	for (int i = 1; i <= sortedComps.size(); i++)
+	{
+		if (!visited[i])
+		{
+			auto range = compAdjList.equal_range(i);
+			int sum = 0;
+			for (auto it = range.first; it != range.second; ++it)
+				sum++;
+			if (sum > 1) return -1;
+		}
+	}
+
+
+	return 1;
+}
+
 #endif // ROSALIND_ALGORITHMS_HPP

@@ -131,6 +131,7 @@
     <ClCompile Include="..\Shared\TaskRegistry.cpp" />
     <ClCompile Include="..\Shared\TaskRunner.cpp" />
     <ClCompile Include="Common\BigInteger.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\sc.cpp" />
     <ClCompile Include="Tasks\AlgorithmicHeights\scc.cpp" />
     <ClCompile Include="Tasks\AlgorithmicHeights\2sum.cpp" />
     <ClCompile Include="Tasks\AlgorithmicHeights\3sum.cpp" />
@@ -253,6 +254,7 @@
     <None Include="Data\BioStronghold\rosalind_tree.txt" />
   </ItemGroup>
   <ItemGroup>
+    <Text Include="Data\AlgorithmicHeights\rosalind_sc.txt" />
     <Text Include="Data\AlgorithmicHeights\rosalind_scc.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
