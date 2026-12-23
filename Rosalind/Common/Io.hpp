@@ -233,6 +233,20 @@ inline std::vector<std::vector<int>> undirectedAdjMatrix(std::istream& istrm, in
     return matrix;
 }
 
+// "n m" followed by m edges, returned as an (n+1) x (n+1) adjacency matrix so
+// that node ids can be used as indices directly.
+inline std::vector<std::vector<int>> directedAdjMatrix(std::istream& istrm) {
+    int m = 0, ver1 = 0, ver2 = 0;
+    int nodeNumber;
+    istrm >> nodeNumber >> m;
+    std::vector<std::vector<int>> matrix(nodeNumber + 1, std::vector<int>(nodeNumber + 1, 0));
+    for (int i = 0; i < m; ++i) {
+        istrm >> ver1 >> ver2;
+        matrix[ver1][ver2] = 1;
+    }
+    return matrix;
+}
+
 // Reads the whole stream as one string with line breaks and stray carriage
 // returns removed - for the problems whose input is a single long sequence.
 inline std::string readSequence(std::istream& istrm) {

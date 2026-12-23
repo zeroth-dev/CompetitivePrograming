@@ -610,11 +610,11 @@ inline std::vector<int> sdag(std::multimap<int, std::pair<int, int>> adjList, in
 		if (it != 1 && !start)continue;
 		if (it == 1) start = true;
 		auto range = adjList.equal_range(it);
-		
+
 		for (auto it2 = range.first; it2 != range.second; ++it2) {
 			int dist = distances[it - 1] + it2->second.second;
-			if (dist < distances[it2->second.first-1]) {
-				distances[it2->second.first-1] = dist;
+			if (dist < distances[it2->second.first - 1]) {
+				distances[it2->second.first - 1] = dist;
 			}
 		}
 	}
@@ -648,9 +648,9 @@ inline uint64_t inv(std::vector<int> inputArray)
 			uint64_t rightInserted = 0;
 			if (left.size() == 0) return right;
 			if (right.size() == 0) return left;
-			for(int i = 0, j=0; i < left.size() || j < right.size();)
+			for (int i = 0, j = 0; i < left.size() || j < right.size();)
 			{
-				if (!(i == left.size()) && 
+				if (!(i == left.size()) &&
 					(j == right.size() || left[i] <= right[j]))
 				{
 					merged.push_back(left[i]);
@@ -685,5 +685,53 @@ inline uint64_t inv(std::vector<int> inputArray)
 
 
 
+}
+
+inline uint64_t scc(std::multimap<int, int> adjList, int nodeNumber)
+{
+	std::vector<int> visited(nodeNumber, 0);
+	std::vector<int> topologicallySorted;
+	std::vector<int> visitTime(nodeNumber);
+	std::vector<int> endTime(nodeNumber);
+	int time = 0;
+	for (int i = 0; i < nodeNumber; ++i) {
+		if (!visited[i]) {
+			dfsVisit(adjList, visited, time, visitTime, endTime, i, topologicallySorted);
+		}
+	}
+	std::reverse(topologicallySorted.begin(), topologicallySorted.end());
+
+	std::multimap<int, int> invAdjList;
+	
+	for (auto it = adjList.begin(); it != adjList.end(); ++it)
+	{
+		invAdjList.insert({ it->second, it->first });
+	}
+
+	std::vector<int> assignedComponent(nodeNumber, 0);
+	int compNum = 1;
+
+	auto assign = [&](auto&& self, int node, int component, bool topCall) -> void
+		{
+			auto range = invAdjList.equal_range(node);
+			if (!assignedComponent[node - 1])
+			{
+				assignedComponent[node - 1] = component;
+				if (topCall)
+				{
+					compNum++;
+				}
+				for (auto it = range.first; it != range.second; ++it) {
+					self(self, it->second, component, false);
+				}
+			}
+		};
+
+	for (int i = 0; i < topologicallySorted.size(); ++i) {
+		if (!assignedComponent[topologicallySorted[i]-1]) {
+			assign(assign, topologicallySorted[i], compNum, true);
+		}
+	}
+	return compNum-1;
 }
 #endif // ROSALIND_ALGORITHMS_HPP

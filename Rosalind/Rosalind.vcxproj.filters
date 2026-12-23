@@ -187,6 +187,9 @@
       <Filter>Tasks\BioStronghold</Filter>
     </ClCompile>
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Tasks\AlgorithmicHeights\scc.cpp">
+      <Filter>Tasks\AlgorithmicHeights</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Shared\Output.h">
@@ -383,5 +386,10 @@
     <None Include="Data\BioStronghold\rosalind_tree.txt">
       <Filter>Data\BioStronghold</Filter>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="Data\AlgorithmicHeights\rosalind_scc.txt">
+      <Filter>Data\AlgorithmicHeights</Filter>
+    </Text>
   </ItemGroup>
 </Project>
